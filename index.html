@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dreadvane — Official Website</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#06080b" />
   <meta name="description" content="Official website of Dreadvane. Raw heavy metal with roots in the early British NWOBHM tradition." />
   <style>
     :root{
@@ -209,6 +211,57 @@
       margin-bottom:18px;
     }
 
+    .out-now{
+      color:var(--accent);
+      font-weight:700;
+    }
+
+    .listen-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .listen-link{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:12px 18px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      text-decoration:none;
+      font-size:.96rem;
+      font-weight:700;
+      transition:background .2s, border-color .2s, transform .2s;
+    }
+
+    .listen-link svg{
+      width:22px;
+      height:22px;
+      flex-shrink:0;
+    }
+
+    .listen-link.spotify{
+      background:rgba(29,185,84,.10);
+      border-color:rgba(29,185,84,.32);
+    }
+
+    .listen-link:hover{
+      background:rgba(255,255,255,.11);
+      border-color:rgba(255,255,255,.36);
+      transform:translateY(-2px);
+    }
+
+    .listen-link:focus-visible{
+      outline:2px solid var(--accent);
+      outline-offset:4px;
+    }
+
     .columns{
       display:grid;
       grid-template-columns:1fr 1fr;
@@ -335,13 +388,36 @@
             <img src="reactor-four-cover.png" alt="Dreadvane – 1:23 (Reactor Four)" />
           </div>
           <div>
-            <div class="meta">Debut single · 20 November 2026</div>
+            <div class="meta"><span class="out-now">Out now</span> · Debut single · 20 November 2026</div>
             <h2 class="release-name">1:23 (Reactor Four)</h2>
             <p class="lead">
               A dark, historically grounded heavy-metal single inspired by the
               Chernobyl disaster — industrial ruin, human fear and the final
               moments before catastrophe becomes irreversible.
             </p>
+            <div class="listen-actions" aria-label="Listen to 1:23 (Reactor Four)">
+              <a class="listen-link spotify"
+                 href="https://open.spotify.com/search/Dreadvane%201%3A23%20%28Reactor%20Four%29"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-label="Find 1:23 (Reactor Four) by Dreadvane on Spotify">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="11" fill="#1DB954" />
+                  <path d="M5.4 9.1c4.7-1.4 9.6-.9 13.5 1.4M6.3 12.6c4-1.1 8.4-.6 11.7 1.4M7.2 16c3.4-.8 6.9-.4 9.8 1.3"
+                        fill="none" stroke="#06170c" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                Find on Spotify
+              </a>
+              <a class="listen-link youtube"
+                 href="https://www.youtube.com/watch?v=ErEVacyE3dg"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-label="Watch 1:23 (Reactor Four) by Dreadvane on YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="1" y="4.5" width="22" height="15" rx="5" fill="#FF0033" />
+                  <path d="M10 8.5v7l6-3.5z" fill="#ffffff" />
+                </svg>
+                Watch on YouTube
+              </a>
+            </div>
           </div>
         </div>
       </div>
