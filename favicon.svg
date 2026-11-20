@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Dreadvane</title>
+  <rect width="64" height="64" rx="12" fill="#080c11"/>
+  <path fill="#e5e8ed" fill-rule="evenodd"
+    d="M12 10h19c16 0 25 9 25 22S47 54 31 54H12V10zm12 11v22h7c9 0 13-4 13-11S40 21 31 21h-7z"/>
+  <path d="M46 9h9l-7 15h-8z" fill="#ff5a1f"/>
+  <path d="M12 57h38" fill="none" stroke="#ff5a1f" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
