@@ -1,491 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dreadvane — Official Website</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="theme-color" content="#06080b" />
-  <meta name="description" content="Official website of Dreadvane. Raw heavy metal with roots in the early British NWOBHM tradition." />
-  <style>
-    :root{
-      --bg:#06080b;
-      --bg-2:#0c1218;
-      --panel:#10151b;
-      --panel-2:#141b22;
-      --text:#eef2f5;
-      --muted:#a8b2bb;
-      --line:rgba(255,255,255,.10);
-      --accent:#ff5a1f;
-      --accent-soft:rgba(255,90,31,.20);
-      --max:1100px;
-      --shadow:0 20px 60px rgba(0,0,0,.45);
-    }
-
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      color:var(--text);
-      font-family:Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(circle at 78% 22%, rgba(255,90,31,.12), transparent 20%),
-        radial-gradient(circle at 22% 0%, rgba(102,173,255,.08), transparent 25%),
-        linear-gradient(180deg, #07090c 0%, #0b1015 45%, #06080b 100%);
-      line-height:1.6;
-    }
-
-    a{color:inherit}
-    img{display:block; max-width:100%}
-
-    .wrap{
-      width:min(var(--max), calc(100% - 32px));
-      margin:0 auto;
-    }
-
-    .topbar{
-      position:sticky;
-      top:0;
-      z-index:10;
-      backdrop-filter: blur(10px);
-      background:rgba(6,8,11,.78);
-      border-bottom:1px solid rgba(255,255,255,.06);
-    }
-
-    .topbar-inner{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:20px;
-      min-height:70px;
-    }
-
-    .brand-mini{
-      font-weight:700;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      color:#dfe5ea;
-      font-size:.92rem;
-    }
-
-    .nav{
-      display:flex;
-      gap:18px;
-      flex-wrap:wrap;
-      font-size:.95rem;
-      color:var(--muted);
-    }
-
-    .nav a{
-      text-decoration:none;
-    }
-
-    .hero{
-      padding:44px 0 56px;
-    }
-
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap:38px;
-      align-items:center;
-    }
-
-    .hero-copy{
-      padding:20px 0;
-    }
-
-    .eyebrow{
-      display:inline-block;
-      margin-bottom:18px;
-      padding:7px 12px;
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:999px;
-      font-size:.78rem;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-      color:#d7dee4;
-      background:rgba(255,255,255,.03);
-    }
-
-    .hero-logo{
-      width:min(760px, 100%);
-      margin:0 0 18px;
-      mix-blend-mode:screen;
-      filter: drop-shadow(0 10px 28px rgba(0,0,0,.55));
-    }
-
-    .hero-text{
-      font-size:1.08rem;
-      color:#d4dce2;
-      max-width:720px;
-      margin:0 0 24px;
-    }
-
-    .hero-meta{
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px;
-      margin-top:18px;
-    }
-
-    .pill{
-      padding:10px 14px;
-      border-radius:999px;
-      background:rgba(255,255,255,.04);
-      border:1px solid rgba(255,255,255,.08);
-      color:#dfe4e8;
-      font-size:.92rem;
-    }
-
-    .hero-card{
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)),
-        var(--panel);
-      border:1px solid var(--line);
-      border-radius:24px;
-      padding:18px;
-      box-shadow:var(--shadow);
-    }
-
-    .cover-frame{
-      position:relative;
-      border-radius:18px;
-      overflow:hidden;
-      border:1px solid rgba(255,255,255,.08);
-      box-shadow:0 18px 35px rgba(0,0,0,.36);
-    }
-
-    .cover-frame img{
-      width:100%;
-      aspect-ratio:1/1;
-      object-fit:cover;
-    }
-
-    .section{
-      padding:22px 0 44px;
-    }
-
-    .section-title{
-      font-size:.84rem;
-      letter-spacing:.18em;
-      text-transform:uppercase;
-      color:#aeb7bf;
-      margin:0 0 14px;
-    }
-
-    .card{
-      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      border:1px solid var(--line);
-      border-radius:24px;
-      padding:30px;
-      box-shadow:var(--shadow);
-    }
-
-    .release-grid{
-      display:grid;
-      grid-template-columns: 290px 1fr;
-      gap:28px;
-      align-items:center;
-    }
-
-    .meta{
-      color:var(--muted);
-      text-transform:uppercase;
-      letter-spacing:.12em;
-      font-size:.8rem;
-      margin-bottom:10px;
-    }
-
-    h1,h2,h3,p{margin-top:0}
-    h2.release-name{
-      font-size:clamp(2rem, 3vw, 3rem);
-      line-height:1.05;
-      margin-bottom:14px;
-      letter-spacing:.02em;
-    }
-
-    .lead{
-      color:#d6dde3;
-      font-size:1.05rem;
-      margin-bottom:18px;
-    }
-
-    .out-now{
-      color:var(--accent);
-      font-weight:700;
-    }
-
-    .listen-actions{
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px;
-      margin-top:22px;
-    }
-
-    .listen-link{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      min-height:48px;
-      padding:12px 18px;
-      border-radius:12px;
-      border:1px solid rgba(255,255,255,.16);
-      background:rgba(255,255,255,.05);
-      color:var(--text);
-      text-decoration:none;
-      font-size:.96rem;
-      font-weight:700;
-      transition:background .2s, border-color .2s, transform .2s;
-    }
-
-    .listen-link svg{
-      width:22px;
-      height:22px;
-      flex-shrink:0;
-    }
-
-    .listen-link.spotify{
-      background:rgba(29,185,84,.10);
-      border-color:rgba(29,185,84,.32);
-    }
-
-    .listen-link.youtube:hover{
-      border-color:rgba(255,0,51,.55);
-    }
-
-    .listen-link:hover{
-      background:rgba(255,255,255,.11);
-      border-color:rgba(255,255,255,.36);
-      transform:translateY(-2px);
-    }
-
-    .listen-link:focus-visible{
-      outline:2px solid var(--accent);
-      outline-offset:4px;
-    }
-
-    .columns{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:24px;
-    }
-
-    .info-block h3{
-      margin-bottom:10px;
-      font-size:1.2rem;
-    }
-
-    .info-block p{
-      color:#d3dbe2;
-      margin-bottom:0;
-    }
-
-    .contact-grid{
-      display:grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap:24px;
-    }
-
-    .contact-details{
-      display:grid;
-      gap:12px;
-      color:#dbe1e6;
-    }
-
-    .contact-line{
-      padding:14px 16px;
-      border-radius:16px;
-      background:rgba(255,255,255,.03);
-      border:1px solid rgba(255,255,255,.08);
-    }
-
-    footer{
-      padding:26px 0 40px;
-      color:#89939b;
-      font-size:.9rem;
-    }
-
-    .accent{
-      color:#ffd1c2;
-    }
-
-    @media (max-width: 900px){
-      .hero-grid,
-      .release-grid,
-      .columns,
-      .contact-grid{
-        grid-template-columns:1fr;
-      }
-
-      .hero{
-        padding-top:28px;
-      }
-
-      .card{
-        padding:22px;
-      }
-    }
-
-    @media (max-width: 600px){
-      .topbar-inner{
-        align-items:flex-start;
-        justify-content:flex-start;
-        flex-direction:column;
-        padding:12px 0;
-      }
-
-      .nav{
-        gap:12px;
-      }
-
-      .hero-logo{
-        width:100%;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreadvane — Official Site | 1:23 (Reactor Four)</title>
+<link rel="canonical" href="https://twilnier.github.io/dreadvane/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Hear 1:23 (Reactor Four) and watch the official video. Heavy metal rooted in the early British NWOBHM tradition.">
+<meta name="theme-color" content="#090b0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dreadvane — 1:23 (Reactor Four)">
+<meta property="og:description" content="Hear 1:23 (Reactor Four) and watch the official video. Heavy metal rooted in the early British NWOBHM tradition.">
+<meta property="og:url" content="https://twilnier.github.io/dreadvane/">
+<meta property="og:image" content="https://twilnier.github.io/dreadvane/reactor-four-cover.png">
+<meta property="og:image:alt" content="1:23 (Reactor Four) by Dreadvane">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c0c0d;--ink:#f4ebe0;--line:#ffffff26;--accent:#ff8b50;--muted:#b7bcc1}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.wrap{width:min(1140px,89%);margin:auto}
+header,footer,.band{border-bottom:1px solid var(--line)}
+header .wrap,nav,.buttons,footer .wrap,.brand,.links{display:flex;align-items:center;gap:clamp(16px,3vw,42px)}
+header .wrap,footer .wrap{justify-content:space-between;min-height:84px}
+.brand{font:bold 22px Georgia;letter-spacing:.1em;text-transform:uppercase;gap:13px}
+.brand img{width:64px}
+nav,.links{font-size:15px;font-weight:bold}
+.hero{isolation:isolate;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090a0be8,#0a0a0aae),linear-gradient(0deg,#0c0c0d,transparent 65%),url(reactor-four-cover.png) center 54% / cover;filter:blur(14px);transform:scale(1.12)}
+.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:7%;align-items:center;padding:clamp(50px,6vw,90px) 0}
+.cover{width:100%;aspect-ratio:1;display:block;box-shadow:0 24px 58px #0009;outline:1px solid #ffffff27;outline-offset:-1px}
+.logo{mix-blend-mode:screen;width:100%;display:block;margin-bottom:32px}
+.kicker{font:600 13px/1.5 Arial;color:var(--accent);text-transform:uppercase;letter-spacing:.16em;display:flex;align-items:center;gap:14px}
+.kicker:before{content:"";width:34px;height:2px;background:currentColor}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.04;letter-spacing:-.04em;margin:19px 0}
+h1{font-size:clamp(40px,4.2vw,62px)}
+h2{font-size:clamp(32px,3.8vw,52px)}
+h3{font-size:clamp(24px,2.1vw,32px)}
+p{color:var(--muted);max-width:60ch;margin:12px 0}
+.hero p{color:#d8d8d8;font-size:18px;max-width:41ch}
+.buttons{gap:12px;margin:30px 0 16px;flex-wrap:wrap}
+.buttons a{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 23px;font-weight:bold;border:1px solid #ffffff65;background:#0b0d10ce;border-radius:2px}
+.buttons a:first-child{background:var(--ink);color:#101114;border-color:transparent}
+.buttons a:hover{border-color:var(--accent);background:var(--accent);color:#080a0b}
+svg{width:23px;height:23px}
+.meta{font:14px/1.6 monospace;color:#c2c7cb;letter-spacing:.03em}
+.more{font-size:15px;text-decoration:underline;text-underline-offset:5px}
+.band{padding:64px 0}
+.archive{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:32px}
+article{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:6%}
+article .buttons{margin:14px 0 0;gap:16px}
+article .buttons a,article .buttons a:first-child{padding:0;background:none;color:var(--ink);border:0;font-size:14px;gap:6px}
+article .buttons a:hover{color:var(--accent)}
+article svg{width:18px}
+.split{display:grid;grid-template-columns:41% 1fr;gap:9%;align-items:start}
+.split p{font-size:18px;margin:0 0 18px}
+#contact{background:#ffffff03}
+.mail{font-size:clamp(18px,2.5vw,32px);color:var(--accent);overflow-wrap:anywhere;border-bottom:1px solid currentColor}
+.links{margin-top:24px;flex-wrap:wrap}
+footer{color:var(--muted);font-size:14px}
+.skip{position:absolute;top:-100px;background:black;padding:10px;z-index:5}
+.skip:focus{top:0}
+@media(max-width:980px){.archive{gap:36px;grid-template-columns:1fr}article{grid-template-columns:min(32%,220px) 1fr}.buttons a{padding:12px 15px}}
+@media(max-width:760px){
+header .wrap{min-height:72px}.brand{font-size:15px;letter-spacing:.09em}.brand img{width:44px}nav{font-size:14px;gap:14px}
+.grid,.split{grid-template-columns:1fr;gap:28px}.grid{padding:32px 0 40px}.grid>.cover{width:min(100%,440px);margin:auto}.logo{max-width:390px;margin:0 auto 22px}
+.hero p,.split p{font-size:16px}h1{font-size:clamp(36px,10vw,58px)}.buttons{margin-top:21px}.buttons a{flex:auto;font-size:15px;padding:12px 8px}
+.band{padding:40px 0}.split h2{margin-bottom:0}footer .wrap{flex-wrap:wrap;gap:12px;padding:20px 0}
+article .buttons a{flex:none}.meta,.kicker{font-size:12px}article{align-items:start}article h3{margin:8px 0}
+}
+@media(max-width:480px){header .wrap{flex-direction:column;justify-content:center;gap:5px;padding:12px 0}nav{gap:30px}.brand img{width:38px}article{grid-template-columns:1fr}article .cover{max-width:100%}article{gap:16px}}
+</style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <div class="brand-mini">Dreadvane</div>
-      <nav class="nav">
-        <a href="#release">Latest release</a>
-        <a href="#about">About</a>
-        <a href="https://www.youtube.com/@DreadvaneMusic" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Official artist website</div>
-          <img class="hero-logo" src="dreadvane-logo-silver.png" alt="Dreadvane logo" />
-          <p class="hero-text">
-            Raw heavy metal with roots in the early British NWOBHM tradition —
-            guitar-driven, historically grounded, and built around human stories
-            inside catastrophe, conflict, loyalty and defiance.
-          </p>
-          <div class="hero-meta">
-            <span class="pill">Heavy Metal</span>
-            <span class="pill">NWOBHM-inspired</span>
-            <span class="pill">Signal Bureau Records</span>
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <div class="cover-frame">
-            <img src="reactor-four-cover.png" alt="Cover artwork for 1:23 (Reactor Four)" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="release" class="section">
-      <div class="wrap">
-        <div class="section-title">Latest release</div>
-        <div class="card release-grid">
-          <div class="cover-frame">
-            <img src="reactor-four-cover.png" alt="Dreadvane – 1:23 (Reactor Four)" />
-          </div>
-          <div>
-            <div class="meta"><span class="out-now">Out now</span> · Debut single · 20 November 2026</div>
-            <h2 class="release-name">1:23 (Reactor Four)</h2>
-            <p class="lead">
-              A dark, historically grounded heavy-metal single inspired by the
-              Chernobyl disaster — industrial ruin, human fear and the final
-              moments before catastrophe becomes irreversible.
-            </p>
-            <div class="listen-actions" aria-label="Listen to or watch 1:23 (Reactor Four)">
-              <a class="listen-link spotify"
-                 href="https://open.spotify.com/track/52OtpLGk7MfJpwsETMzJZK"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="Listen to 1:23 (Reactor Four) by Dreadvane on Spotify">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+<body id="top">
+<a class="skip" href="#release">Skip to music</a>
+<header><div class="wrap"><a class="brand" href="#top">Dreadvane</a>
+<nav aria-label="Main"><a href="#release">Music</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section class="hero" id="release"><div class="wrap grid">
+<div>
+<img class="logo" src="dreadvane-logo-silver.png" alt="Dreadvane">
+<div class="kicker">Debut single</div>
+<h1>1:23 (Reactor Four)</h1>
+<div class="meta">20 November 2026</div>
+<p>A heavy metal account of the Chernobyl disaster, told from inside the final moments before the explosion.</p>
+<div class="buttons"><a href="https://open.spotify.com/track/52OtpLGk7MfJpwsETMzJZK" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <circle cx="12" cy="12" r="11" fill="#1DB954" />
                   <path d="M5.4 9.1c4.7-1.4 9.6-.9 13.5 1.4M6.3 12.6c4-1.1 8.4-.6 11.7 1.4M7.2 16c3.4-.8 6.9-.4 9.8 1.3"
                         fill="none" stroke="#06170c" stroke-width="1.8" stroke-linecap="round" />
-                </svg>
-                Listen on Spotify
-              </a>
-              <a class="listen-link youtube"
-                 href="https://www.youtube.com/watch?v=o4OUOjJKtSA"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="Watch the official music video for 1:23 (Reactor Four) by Dreadvane on YouTube">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                </svg>Spotify</a><a href="https://www.youtube.com/watch?v=o4OUOjJKtSA" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <rect x="1" y="4.5" width="22" height="15" rx="5" fill="#FF0033" />
                   <path d="M10 8.5v7l6-3.5z" fill="#ffffff" />
-                </svg>
-                Official Music Video
-              </a>
-              <a class="listen-link youtube"
-                 href="https://www.youtube.com/watch?v=ErEVacyE3dg"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="Listen to 1:23 (Reactor Four) by Dreadvane on YouTube">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="1" y="4.5" width="22" height="15" rx="5" fill="#FF0033" />
-                  <path d="M10 8.5v7l6-3.5z" fill="#ffffff" />
-                </svg>
-                Listen on YouTube
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+                </svg>Music video</a></div>
+<div class="more"><a href="https://www.youtube.com/watch?v=ErEVacyE3dg" target="_blank" rel="noopener noreferrer">Listen on YouTube</a></div>
+</div>
+<img class="cover" fetchpriority="high" src="reactor-four-cover.png" alt="1:23 (Reactor Four) single artwork">
+</div></section>
 
-    <section id="about" class="section">
-      <div class="wrap">
-        <div class="section-title">About</div>
-        <div class="card columns">
-          <div class="info-block">
-            <h3>About Dreadvane</h3>
-            <p>
-              Dreadvane is a heavy-metal project built around raw early-1980s
-              energy, twin-guitar attack, galloping bass and direct songwriting.
-              The music favors weight, tension and clarity over polish.
-            </p>
-          </div>
-          <div class="info-block">
-            <h3>The songs</h3>
-            <p>
-              The songs focus on people caught inside historical, military and
-              industrial events — less fantasy, more consequence. The aim is
-              heavy metal with atmosphere, urgency and a strong human center.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="wrap">
-        <div class="section-title">Contact</div>
-        <div class="card contact-grid">
-          <div>
-            <h3>Official contact</h3>
-            <p class="lead">
-              For press, releases, licensing and general enquiries.
-            </p>
-          </div>
-          <div class="contact-details">
-            <div class="contact-line"><strong>Artist:</strong> Dreadvane</div>
-            <div class="contact-line"><strong>Representative:</strong> Tobias Wilnier</div>
-            <div class="contact-line"><strong>Email:</strong> <a class="accent" href="mailto:dreadvane.music@gmail.com">dreadvane.music@gmail.com</a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      © 2026 Dreadvane · Signal Bureau Records
-    </div>
-  </footer>
-</body>
-</html>
+<section class="band" id="about"><div class="wrap split"><div><div class="kicker">About Dreadvane</div><h2>Heavy metal.<br>Human stories.</h2></div>
+<div><p>Dreadvane draws on the early 1980s New Wave of British Heavy Metal. Twin guitars trade melodies over a galloping bass line, with a raw voice cutting through the noise.</p><p>The songs follow people caught in moments that change history. A control room, a battlefield, a decision made in seconds. What stays with them when it’s over?</p>
+<div class="links"><a href="https://www.youtube.com/@DreadvaneMusic" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/dreadvanemusic/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></div></section>
+<section class="band" id="contact"><div class="wrap split"><div><div class="kicker">Contact</div><h2>Get in touch</h2></div><div><p>For press, releases, licensing and general enquiries.</p><p>Tobias Wilnier · Artist representative</p><a class="mail" href="mailto:dreadvane.music@gmail.com">dreadvane.music@gmail.com</a></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Dreadvane · Signal Bureau Records</span><a href="#top">Back to top</a></div></footer>
+</body></html>
